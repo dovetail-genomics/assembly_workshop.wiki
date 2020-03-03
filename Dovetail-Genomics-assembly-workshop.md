@@ -19,8 +19,13 @@ We will use conda to set up the environment and get all the dependencies for thi
 `conda env create -f environment.yaml`
 
 ## Assembly with PacBio CCS data
+For the assembly, we will use hifiasm from Heng Li's group. There're numerous other options, but this one is easy to install and latest to the party. First we will install `zlib` as it's one of the dependency and then install hifiasm as
 
-
+```
+git clone https://github.com/chhylp123/hifiasm
+cd hifiasm && make
+``` 
+At this point, we should have hifiasm binary inside the hifiasm folder. 
 ## Scaffolding assembly with Omni-C data
 
 We will use SALSA2 to scaffold this assembly with Omni-C data. 

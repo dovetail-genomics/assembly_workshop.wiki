@@ -20,9 +20,14 @@ We will use conda to set up the environment and get all the dependencies for thi
 
 ## Assembly with PacBio CCS data
 
+
 ## Scaffolding assembly with Omni-C data
 
+We will use SALSA2 to scaffold this assembly with Omni-C data. 
+
 ## Polishing assembly with Omni-C data
+
+Polishing involves correcting small errors in the assembly using the pileup of reads. We will use Pilon software to polish this assembly with Omni-C data. 
 
 ## Calling SNPs with Omni-C data
 

@@ -22,6 +22,7 @@ We will use conda to set up the environment and get all the dependencies for thi
 For the assembly, we will use hifiasm from Heng Li's group. There're numerous other options, but this one is easy to install and latest to the party. First we will install `zlib` as it's one of the dependency and then install hifiasm as
 
 ```
+sudo apt install zlib1g-dev
 git clone https://github.com/chhylp123/hifiasm
 cd hifiasm && make
 ``` 

@@ -26,7 +26,12 @@ sudo apt install zlib1g-dev
 git clone https://github.com/chhylp123/hifiasm
 cd hifiasm && make
 ``` 
-At this point, we should have hifiasm binary inside the hifiasm folder. 
+At this point, we should have hifiasm binary inside the hifiasm folder. Now run hifiasm as follows on the CCS reads:
+
+```
+mkdir -p assembly
+hifiasm/hifiasm -t 4 -r 2 -a 2 -o assembly/chr20 ccs_reads/chr20_ccs.fastq.gz
+```
 ## Scaffolding assembly with Omni-C data
 
 We will use SALSA2 to scaffold this assembly with Omni-C data. 

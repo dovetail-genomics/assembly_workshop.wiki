@@ -34,7 +34,12 @@ hifiasm/hifiasm -t 4 -r 2 -a 2 -o assembly/chr20 ccs_reads/chr20_ccs.fastq.gz
 ```
 ## Scaffolding assembly with Omni-C data
 
-We will use SALSA2 to scaffold this assembly with Omni-C data. 
+We will use SALSA2 to scaffold this assembly with Omni-C data. We will use the pre-aligned file to work with at this point. This file was generated with the following command
+```
+bwa mem -t 32 -5SP -T0 | samtools view -bS - > alignment.bam
+samtools sort -@32 -n alignment.bam -o alignment.sorted.bam
+bamToBed -i alignment.sorted.bam > alignment.sorted.bed
+```
 
 ## Polishing assembly with Omni-C data
 

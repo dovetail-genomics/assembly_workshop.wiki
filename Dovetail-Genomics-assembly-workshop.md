@@ -39,7 +39,8 @@ This should take around 7 minutes with 32 cores. The file we will use for furthe
 
 We will use SALSA2 to scaffold this assembly with Omni-C data. We will use the pre-aligned file to work with at this point. This file was generated with the following command
 ```
-bwa mem -t 32 -5SP -T0 | samtools view -bS - > alignment.bam
+bwa index assembly/chr20.p_ctg.fasta
+bwa mem -t 32 -5SP -T0 assembly/chr20.p_ctg.fasta omnic_reads/ omnic_reads/ | samtools view -bS - > alignment.bam
 samtools sort -@32 -n alignment.bam -o alignment.sorted.bam
 bamToBed -i alignment.sorted.bam > alignment.sorted.bed
 ```

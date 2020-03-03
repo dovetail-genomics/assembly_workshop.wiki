@@ -1,1 +1,10 @@
-Welcome to the assembly_workshop wiki!
+# Welcome!
+
+In this workshop, the goal is to see how to use Omni-C data in different applications. The applications we will cover are
+
+* Genome assembly with PacBio CCS (HiFi) data
+* Scaffolding assembly with Omni-C data
+* Polishing assembly with Omni-C data
+* Calling SNPs with Omni-C data
+* Phase SNPs with Omni-C data
+* Haplotype assembly with Omni-C data

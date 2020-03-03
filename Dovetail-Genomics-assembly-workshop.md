@@ -33,7 +33,7 @@ mkdir -p assembly
 hifiasm/hifiasm -t 32 -r 2 -a 2 -o assembly/chr20 ccs_reads/chr20_ccs.fastq.gz
 awk '/^S/{print ">"$2"\n"$3}' assembly/chr20.p_ctg.gfa | fold > assembly/chr20.p_ctg.fasta
 ```
-
+This should take around 7 minutes with 32 cores. The file we will use for further analysis is `assembly/chr20.p_ctg.fasta`.
 
 ## Scaffolding assembly with Omni-C data
 

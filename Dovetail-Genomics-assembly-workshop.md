@@ -14,6 +14,10 @@ All the data has been prepared for you and the links to download that will be av
 
 ## Setting up the environment
 
+We will use conda to set up the environment and get all the dependencies for this workshop. Please download environment.yaml file to your machine and run this command. 
+
+`conda env create -f environment.yaml`
+
 ## Assembly with PacBio CCS data
 
 ## Scaffolding assembly with Omni-C data

@@ -48,7 +48,10 @@ This should take around 10 minutes with 32 cores.
 Now to run SALSA2, we would need python2.7. Let's create conda environment with this. 
 ```
 conda create --name py2 python=2.7
-
+pip install networkx==1.10
+git clone https://github.com/marbl/SALSA.git
+cd SALSA
+make
 ```
 ## Polishing assembly with Omni-C data
 

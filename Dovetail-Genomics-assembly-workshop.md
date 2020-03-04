@@ -42,7 +42,7 @@ We will use SALSA2 to scaffold this assembly with Omni-C data. We will use the p
 ```
 samtools faidx assembly/chr20.p_ctg.fasta
 bwa index assembly/chr20.p_ctg.fasta
-bwa mem -t 32 -5SP -T0 assembly/chr20.p_ctg.fasta omnic_reads/chr20_R1.fastq.gz  omnic_reads/chr20_R2.fastq.gz | samtools view -bS - > alignment.bam
+bwa mem -t 32 -5SP -T0 ’-R @RG\tID:sample1\tSM:sample1’ assembly/chr20.p_ctg.fasta omnic_reads/chr20_R1.fastq.gz  omnic_reads/chr20_R2.fastq.gz | samtools view -bS - > alignment.bam
 bamToBed -i alignment.bam > alignment.bed
 ```
 This should take around 10 minutes with 32 cores.

@@ -86,6 +86,11 @@ mkdir -p snps
 ./gatk-4.1.5.0/gatk HaplotypeCaller -R assembly/chr20.p_ctg.fasta  -I alignment.sorted.bam -O snps/raw.g.vcf.gz  -ERC GVCF  --native-pair-hmm-threads 1 --max-alternate-alleles 3  -contamination 0  -L   utg000001l:1-350000
 ```
 
+Run Freebayes in parallel as follows
+```
+freebayes-parallel <(fasta_generate_regions.py assembly/chr20.p_ctg.fasta.fai 100000) 36 -f assembly/chr20.p_ctg.fasta alignment.sorted.bam  > snps/freebayes_variants.vcf
+```
+
 If you have a set of regions defined as confident regions, you can use `SelectVariants` utility from `gatk` to extract variants just in that region. 
 
 ## Phase SNPs with Omni-C data

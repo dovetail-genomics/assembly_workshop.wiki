@@ -41,10 +41,9 @@ We will use SALSA2 to scaffold this assembly with Omni-C data. We will use the p
 ```
 bwa index assembly/chr20.p_ctg.fasta
 bwa mem -t 32 -5SP -T0 assembly/chr20.p_ctg.fasta omnic_reads/chr20_R1.fastq.gz  omnic_reads/chr20_R2.fastq.gz | samtools view -bS - > alignment.bam
-samtools sort -@32 -n alignment.bam -o alignment.sorted.bam
-bamToBed -i alignment.sorted.bam > alignment.sorted.bed
+bamToBed -i alignment.bam > alignment.bed
 ```
-This should take around 7 minutes with 32 cores. The file we will use for further analysis is `chr20.p_ctg.gfa` 
+This should take around 10 minutes with 32 cores.
 
 ## Polishing assembly with Omni-C data
 

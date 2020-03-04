@@ -64,6 +64,10 @@ Polishing involves correcting small errors in the assembly using the pileup of r
 ```
 python reset_flags.py alignment.sorted.bam alignment.sorted.reflag.bam
 ```
+Once that's done, running pilon is fairly simple. The command will be as follows:
+```
+
+```
 ## Calling SNPs with Omni-C data
 
 ## Phase SNPs with Omni-C data

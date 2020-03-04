@@ -46,13 +46,16 @@ bamToBed -i alignment.bam > alignment.bed
 ```
 This should take around 10 minutes with 32 cores.
 
-Now to run SALSA2, we would need python2.7. Let's create conda environment with this. 
+Now to run SALSA2, we would need python2.7. Let's create conda environment and install networkx dependency. 
 ```
 conda create --name py2 python=2.7
 pip install networkx==1.10
 git clone https://github.com/marbl/SALSA.git
 cd SALSA
 make
+```
+Now we have everything to run SALSA2. 
+```
 cd ..
 python SALSA/run_pipeline.py -a assembly/chr20.p_ctg.fasta -l assembly/chr20.p_ctg.fasta.fai -b alignment.bed -o SALSA_OUT -m yes -p yes -e DNASE
 ```

@@ -83,7 +83,7 @@ picard CreateSequenceDictionary  R=assembly/chr20.p_ctg.fasta O=assembly/chr20.p
 Then run GATK haplotypecaller as follows:
 ```
 mkdir -p snps
-/gatk-4.1.5.0/gatk HaplotypeCaller -R assembly/chr20.p_ctg.fasta  -I alignment.sorted.bam -O snps/raw.g.vcf.gz  -ERC GVCF  --native-pair-hmm-threads 1 --max-alternate-alleles 3  -contamination 0  -L   utg000001l:1-1000000
+./gatk-4.1.5.0/gatk HaplotypeCaller -R assembly/chr20.p_ctg.fasta  -I alignment.sorted.bam -O snps/raw.g.vcf.gz  -ERC GVCF  --native-pair-hmm-threads 1 --max-alternate-alleles 3  -contamination 0  -L   utg000001l:1-1000000
 ```
 
 ## Phase SNPs with Omni-C data

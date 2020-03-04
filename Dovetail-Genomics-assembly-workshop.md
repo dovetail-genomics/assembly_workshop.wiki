@@ -76,7 +76,15 @@ java -jar -Xmx50G pilon-1.23.jar --genome assembly/chr20.p_ctg.fasta --unpaired 
 Note here that we are only correcting for small errors (SNPs and Indels) with `--fix bases` option. Pilon can fill gaps, and correct larger errors by local reassembly. However, CCS data assembly is very high quality to begin with, so we don't need to correct for such errors. Also, we are running it here only for a small portion of the genome with `--targets` option in the interest of time.
 
 ## Calling SNPs with Omni-C data
-Since Omni-C data exhibits similar coverage profile as standard Illumina PE libraries, we could use it for SNP calling. There are numerous tools available for SNP calling with Illumina data. Here, we will use Freebayes - a bayesian model-based variant caller. 
+Since Omni-C data exhibits similar coverage profile as standard Illumina PE libraries, we could use it for SNP calling. There are numerous tools available for SNP calling with Illumina data. Here, we will use GATK. To run GATK, first you need to create dict file for your reference genome as follows:
+```
+picard CreateSequenceDictionary  R=assembly/chr20.p_ctg.fasta O=assembly/chr20.p_ctg.dict
+```
+Then run GATK haplotypecaller as follows:
+```
+mkdir -p snps
+/gatk-4.1.5.0/gatk HaplotypeCaller -R assembly/chr20.p_ctg.fasta  -I alignment.sorted.bam -O snps/raw.g.vcf.gz -isr INTERSECTION  -ip 1000 -ERC GVCF  --native-pair-hmm-threads 1 --max-alternate-alleles 3  -contamination 0  -L   utg000001l:1-1000000
+```
 
 ## Phase SNPs with Omni-C data
 Since Omni-C data has long-range links similar to Hi-C data, we can use that for chromosome-scale SNP phasing. The program we will use here is HapCUT2. 

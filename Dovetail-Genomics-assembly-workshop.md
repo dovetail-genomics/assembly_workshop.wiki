@@ -74,7 +74,7 @@ java -jar -Xmx50G pilon-1.23.jar --genome assembly/chr20.p_ctg.fasta --unpaired 
 ```
 Note here that we are only correcting for small errors (SNPs and Indels) with `--fix bases` option. Pilon can fill gaps, and correct larger errors by local reassembly. However, CCS data assembly is very high quality to begin with, so we don't need to correct for such errors. 
 ## Calling SNPs with Omni-C data
-
+Since Omni-C data exhibits similar coverage profile as standard Illumina PE libraries, we could use it for SNP calling. 
 ## Phase SNPs with Omni-C data
 
 ## Haplotype assembly with Omni-C data

@@ -2,6 +2,7 @@
 
 In this workshop, the goal is to see how to use Omni-C data in different applications. The applications we will cover are
 
+* Analyzing Hi-C data for 3D genomics
 * Genome assembly with PacBio CCS (HiFi) data
 * Scaffolding assembly with Omni-C data
 * Polishing assembly with Omni-C data

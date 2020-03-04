@@ -39,6 +39,7 @@ This should take around 7 minutes with 32 cores. The file we will use for furthe
 
 We will use SALSA2 to scaffold this assembly with Omni-C data. We will use the pre-aligned file to work with at this point. This file was generated with the following command
 ```
+samtools faidx assembly/chr20.p_ctg.fasta
 bwa index assembly/chr20.p_ctg.fasta
 bwa mem -t 32 -5SP -T0 assembly/chr20.p_ctg.fasta omnic_reads/chr20_R1.fastq.gz  omnic_reads/chr20_R2.fastq.gz | samtools view -bS - > alignment.bam
 bamToBed -i alignment.bam > alignment.bed
@@ -52,6 +53,8 @@ pip install networkx==1.10
 git clone https://github.com/marbl/SALSA.git
 cd SALSA
 make
+cd ..
+python SALSA/run_pipeline.py -a assembly/chr20.p_ctg.fasta -l assembly/chr20.p_ctg.fasta.fai -b alignment.bed -o SALSA_OUT -m yes -p yes -e DNASE
 ```
 ## Polishing assembly with Omni-C data
 

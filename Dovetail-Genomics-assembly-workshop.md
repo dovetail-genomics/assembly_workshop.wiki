@@ -70,7 +70,7 @@ samtools index alignment.sorted.reflag.bam
 ```
 This would take around 8 minutes. Once that's done, running pilon is fairly simple. The command will be as follows:
 ```
-
+pilon --genome assembly/chr20.p_ctg.fasta --unpaired alignment.sorted.reflagbam.bam  --output pilon/chr20 --diploid --fix bases --threads 16 --changes
 ```
 ## Calling SNPs with Omni-C data
 

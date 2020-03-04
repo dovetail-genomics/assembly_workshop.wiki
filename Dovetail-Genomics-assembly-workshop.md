@@ -56,7 +56,7 @@ make
 cd ..
 python SALSA/run_pipeline.py -a assembly/chr20.p_ctg.fasta -l assembly/chr20.p_ctg.fasta.fai -b alignment.bed -o SALSA_OUT -m yes -p yes -e DNASE
 ```
-This step should take around 30 minutes.
+This step should take around 30 minutes. The resulting output will be chromosome 20, with the largest scaffold around 59 Mbp.
 
 ## Polishing assembly with Omni-C data
 

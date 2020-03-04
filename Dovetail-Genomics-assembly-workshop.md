@@ -45,6 +45,11 @@ bamToBed -i alignment.bam > alignment.bed
 ```
 This should take around 10 minutes with 32 cores.
 
+Now to run SALSA2, we would need python2.7. Let's create conda environment with this. 
+```
+conda create --name py2 python=2.7
+
+```
 ## Polishing assembly with Omni-C data
 
 Polishing involves correcting small errors in the assembly using the pileup of reads. We will use Pilon software to polish this assembly with Omni-C data. 

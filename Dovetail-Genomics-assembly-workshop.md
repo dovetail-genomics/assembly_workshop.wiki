@@ -71,9 +71,10 @@ samtools index alignment.sorted.reflag.bam
 ```
 This would take around 8 minutes. Once that's done, running pilon is fairly simple. The command will be as follows:
 ```
-java -jar -Xmx50G pilon-1.23.jar --genome assembly/chr20.p_ctg.fasta --unpaired alignment.sorted.reflagbam.bam  --output pilon/chr20 --diploid --fix bases --threads 16 --changes
+java -jar -Xmx50G pilon-1.23.jar --genome assembly/chr20.p_ctg.fasta --unpaired alignment.sorted.reflagbam.bam  --output pilon/chr20 --diploid --fix bases --threads 16 --changes --targets utg000001l:1-1000000
 ```
-Note here that we are only correcting for small errors (SNPs and Indels) with `--fix bases` option. Pilon can fill gaps, and correct larger errors by local reassembly. However, CCS data assembly is very high quality to begin with, so we don't need to correct for such errors. 
+Note here that we are only correcting for small errors (SNPs and Indels) with `--fix bases` option. Pilon can fill gaps, and correct larger errors by local reassembly. However, CCS data assembly is very high quality to begin with, so we don't need to correct for such errors. Also, we are running it here only for a small portion of the genome with `--targets` option in the interest of time.
+
 ## Calling SNPs with Omni-C data
 Since Omni-C data exhibits similar coverage profile as standard Illumina PE libraries, we could use it for SNP calling. There are numerous tools available for SNP calling with Illumina data. Here, we will use Freebayes - a bayesian model-based variant caller. 
 

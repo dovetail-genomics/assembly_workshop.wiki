@@ -60,8 +60,10 @@ This step should take around 30 minutes. The resulting output will be chromosome
 
 ## Polishing assembly with Omni-C data
 
-Polishing involves correcting small errors in the assembly using the pileup of reads. We will use Pilon software to polish this assembly with Omni-C data. 
-
+Polishing involves correcting small errors in the assembly using the pileup of reads. We will use Pilon software to polish this assembly with Omni-C data. But before using Pilon, we need to make sure a couple of things. First, the bam file should be sorted by coordinates and second, we should unset properly paired flags for the BAM file. The `reset_flags.py` script should do that for us. 
+```
+python reset_flags.py alignment.sorted.bam alignment.sorted.reflag.bam
+```
 ## Calling SNPs with Omni-C data
 
 ## Phase SNPs with Omni-C data

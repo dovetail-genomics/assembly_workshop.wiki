@@ -56,6 +56,8 @@ make
 cd ..
 python SALSA/run_pipeline.py -a assembly/chr20.p_ctg.fasta -l assembly/chr20.p_ctg.fasta.fai -b alignment.bed -o SALSA_OUT -m yes -p yes -e DNASE
 ```
+This step should take around 30 minutes.
+
 ## Polishing assembly with Omni-C data
 
 Polishing involves correcting small errors in the assembly using the pileup of reads. We will use Pilon software to polish this assembly with Omni-C data. 

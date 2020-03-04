@@ -90,6 +90,7 @@ Run Freebayes in parallel as follows
 ```
 freebayes-parallel <(fasta_generate_regions.py assembly/chr20.p_ctg.fasta.fai 100000) 36 -f assembly/chr20.p_ctg.fasta alignment.sorted.bam  > snps/freebayes_variants.vcf
 ```
+This should take around 16 minutes with 36 cores. 
 
 If you have a set of regions defined as confident regions, you can use `SelectVariants` utility from `gatk` to extract variants just in that region. 
 

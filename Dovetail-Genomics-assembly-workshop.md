@@ -15,6 +15,9 @@ All the data has been prepared for you and the links to download that will be av
 
 ## Setting up the environment
 
+```
+bash ~/scripts/contact_map.sh  alignment.bam alignment.hic assembly/chr20.p_ctg.fasta   alignment
+```
 You will store all your analysis in `analysis` directory. 
 
 ## Assembly with PacBio CCS data

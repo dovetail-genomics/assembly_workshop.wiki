@@ -21,7 +21,7 @@ You will store all your analysis in `analysis` directory.
 For the assembly, we will use hifiasm from Heng Li's group. There're numerous other options.
 ```
 mkdir -p assembly
-hifiasm -t 32 -r 2 -a 2 -o assembly/chr20 ccs_reads/chr20_ccs.fastq.gz
+hifiasm -t 32 -r 2 -a 2 -o assembly/chr20 ~/data/ccs_reads/chr20_ccs.fastq.gz
 awk '/^S/{print ">"$2"\n"$3}' assembly/chr20.p_ctg.gfa | fold > assembly/chr20.p_ctg.fasta
 ```
 This should take around 7 minutes with 32 cores. The file we will use for further analysis is `assembly/chr20.p_ctg.fasta`.
@@ -32,7 +32,7 @@ We will use SALSA2 to scaffold this assembly with Omni-C data. We will use the p
 ```
 samtools faidx assembly/chr20.p_ctg.fasta
 bwa index assembly/chr20.p_ctg.fasta
-bwa mem -t 32 -5SP -T0 -R '@RG\tID:sample1\tSM:sample1' assembly/chr20.p_ctg.fasta omnic_reads/chr20_R1.fastq.gz  omnic_reads/chr20_R2.fastq.gz | samtools view -bS - > alignment.bam
+bwa mem -t 32 -5SP -T0 -R '@RG\tID:sample1\tSM:sample1' assembly/chr20.p_ctg.fasta ~/data/omnic_reads/chr20_R1.fastq.gz  ~/data/omnic_reads/chr20_R2.fastq.gz | samtools view -bS - > alignment.bam
 bamToBed -i alignment.bam > alignment.bed
 ```
 This should take around 10 minutes with 32 cores.

@@ -44,7 +44,7 @@ conda activate salsa2
 Now we have everything to run SALSA2. 
 ```
 cd ..
-python SALSA/run_pipeline.py -a assembly/chr20.p_ctg.fasta -l assembly/chr20.p_ctg.fasta.fai -b alignment.bed -o SALSA_OUT -m yes -p yes -e DNASE
+python ~/software/SALSA/run_pipeline.py -a assembly/chr20.p_ctg.fasta -l assembly/chr20.p_ctg.fasta.fai -b alignment.bed -o SALSA_OUT -m yes -p yes -e DNASE
 ```
 This step should take around 30 minutes. The resulting output will be chromosome 20, with the largest scaffold around 59 Mbp.
 
@@ -57,7 +57,7 @@ samtools index alignment.sorted.reflag.bam
 ```
 This would take around 8 minutes. Once that's done, running pilon is fairly simple. The command will be as follows:
 ```
-java -jar -Xmx50G pilon-1.23.jar --genome assembly/chr20.p_ctg.fasta --unpaired alignment.sorted.reflagbam.bam  --output pilon/chr20 --diploid --fix bases --threads 16 --changes --targets utg000001l:1-1000000
+java -jar -Xmx50G ~/software/pilon-1.23.jar --genome assembly/chr20.p_ctg.fasta --unpaired alignment.sorted.reflagbam.bam  --output pilon/chr20 --diploid --fix bases --threads 16 --changes --targets utg000001l:1-1000000
 ```
 Note here that we are only correcting for small errors (SNPs and Indels) with `--fix bases` option. Pilon can fill gaps, and correct larger errors by local reassembly. However, CCS data assembly is very high quality to begin with, so we don't need to correct for such errors. Also, we are running it here only for a small portion of the genome with `--targets` option in the interest of time.
 

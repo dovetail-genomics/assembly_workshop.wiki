@@ -15,21 +15,10 @@ All the data has been prepared for you and the links to download that will be av
 
 ## Setting up the environment
 
-We will use conda to set up the environment and get all the dependencies for this workshop. Please download environment.yaml file to your machine and run this command. 
-
-`conda env create -f environment.yaml`
+You will store all your analysis in `analysis` directory. 
 
 ## Assembly with PacBio CCS data
-For the assembly, we will use hifiasm from Heng Li's group. There're numerous other options, but this one is easy to install and latest to the party. First we will install `zlib` as it's one of the dependency and then install hifiasm as
-
-```
-sudo apt install zlib1g-dev
-git clone https://github.com/chhylp123/hifiasm
-cd hifiasm && make
-``` 
-At this point, we should have hifiasm binary inside the hifiasm folder. Now run hifiasm as follows on the CCS reads:
-
-```
+For the assembly, we will use hifiasm from Heng Li's group. There're numerous other options.
 mkdir -p assembly
 hifiasm/hifiasm -t 32 -r 2 -a 2 -o assembly/chr20 ccs_reads/chr20_ccs.fastq.gz
 awk '/^S/{print ">"$2"\n"$3}' assembly/chr20.p_ctg.gfa | fold > assembly/chr20.p_ctg.fasta

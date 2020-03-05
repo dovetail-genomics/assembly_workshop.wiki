@@ -19,6 +19,7 @@ You will store all your analysis in `analysis` directory.
 
 ## Assembly with PacBio CCS data
 For the assembly, we will use hifiasm from Heng Li's group. There're numerous other options.
+```
 mkdir -p assembly
 hifiasm/hifiasm -t 32 -r 2 -a 2 -o assembly/chr20 ccs_reads/chr20_ccs.fastq.gz
 awk '/^S/{print ">"$2"\n"$3}' assembly/chr20.p_ctg.gfa | fold > assembly/chr20.p_ctg.fasta

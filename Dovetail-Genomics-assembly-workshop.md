@@ -90,7 +90,6 @@ If you have a set of regions defined as confident regions, you can use `SelectVa
 ## Phase SNPs with Omni-C data
 Since Omni-C data has long-range links similar to Hi-C data, we can use that for chromosome-scale SNP phasing. The program we will use here is HapCUT2. 
 
-## Haplotype assembly with Omni-C data
 We will use HapCUT2 for haplotype phasing. This works only on SNPs/short indels, so we will filter Freebayes variants. After filtering, we will run HapCUT2.
 ```
 grep -E '^#|0/0|CHROM|1/1|0/1|1/0|0/2|2/0' snps/freebayes_variants.vcf > snps/freebayes_variants.filtered.vcf
@@ -99,3 +98,5 @@ extractHAIRS --bam alignment.bam --VCF snps/freebayes_variants.filtered.vcf --hi
 HAPCUT2 --fragments hapcut/fragments.txt --VCF snps/freebayes_variants.filtered.vcf --output hapcut/phasing.txt --hic 1
 ```
 This step is time consuming, but it will phase all the contigs end-to-end. 
+
+## Haplotype assembly with Omni-C data

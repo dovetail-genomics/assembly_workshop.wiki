@@ -4,6 +4,7 @@ In this workshop, the goal is to see how to use Omni-C data in different applica
 
 
 * Genome assembly with PacBio CCS (HiFi) data
+* Aligning Omni-C data and making contact map
 * Scaffolding assembly with Omni-C data
 * Polishing assembly with Omni-C data
 * Calling SNPs with Omni-C data

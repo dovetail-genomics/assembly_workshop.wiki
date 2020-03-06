@@ -28,7 +28,6 @@ This should take around 7 minutes with 32 cores. The file we will use for furthe
 ```
 bwa index assembly/chr20.p_ctg.fasta
 ~/scripts/omni-c_qc.bash assembly/chr20.p_ctg.fasta ~/data/omnic_reads/chr20_R1.fastq.gz ~/data/omnic_reads/chr20_R2.fastq.gz alignment.bam alignment
-~/scripts/contact_map.sh  alignment.bam alignment.hic assembly/chr20.p_ctg.fasta   alignment
 ```
 In the alignment pipeline, we use `-5SP -T0` parameters for `bwa mem`. `-5` parameter marks the first coordinate at 5 prime end as primary alignment, `-S` skips rescuing mates that not mapped in insert size limit, and `-P` skips read pairing. We also use `samblaster` to mark PCR dups in the resulting alignments. 
 
@@ -51,6 +50,12 @@ Now we have everything to run SALSA2.
 python ~/software/SALSA/run_pipeline.py -a assembly/chr20.p_ctg.fasta -l assembly/chr20.p_ctg.fasta.fai -b alignment.bed -o SALSA_OUT -m yes -p yes -e DNASE
 ```
 This step should take around 30 minutes. The resulting output will be chromosome 20, with the largest scaffold around 59 Mbp.
+
+We can visualize scaffolds as Hi-C contact map. For that, we need to realign Omni-C reads to the scaffolds. This file is already generated for you and you can use this as follows to generate the contact map:
+
+```
+~/scripts/contact_map.sh  ~/data/bams/alignment_scaffolds.bam alignment_scaffolds.hic alignment_scaffolds/chr20.p_ctg.fasta   alignment
+```
 
 ## Polishing assembly with Omni-C data
 This point on, we will need to use bam file for reads aligned to the SALSA2 scaffolds. This file is already generated and kept in a folder `~/data/bams/aligned_scaffolds.bam`. It is generated in a similar way as described above.

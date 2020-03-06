@@ -62,13 +62,13 @@ This point on, we will need to use bam file for reads aligned to the SALSA2 scaf
 
 Polishing involves correcting small errors in the assembly using the pileup of reads. We will use Pilon software to polish this assembly with Omni-C data. But before using Pilon, we need to make sure a couple of things. First, the bam file should be sorted by coordinates and second, we should unset properly paired flags for the BAM file. The `reset_flags.py` script should do that for us. 
 ```
-python ~/scripts/reset_flag.py alignment.bam alignment.reflag.bam
+python ~/scripts/reset_flag.py ~/data/bams/aligned_scaffolds.bam alignment.reflag.bam
 samtools index alignment.reflag.bam
 ```
 This would take around 8 minutes. Once that's done, running pilon is fairly simple. The command will be as follows:
 ```
 mkdir -p pilon
-java -jar -Xmx50G ~/software/pilon-1.23.jar --genome assembly/chr20.p_ctg.fasta --unpaired alignment.reflag.bam  --output pilon/chr20 --diploid --fix bases --threads 16 --changes --targets utg000001l:1-1000000
+java -jar -Xmx50G ~/software/pilon-1.23.jar --genome SALSA_OUT/scaffolds_FINAL.fasta --unpaired alignment.reflag.bam  --output pilon/chr20 --diploid --fix bases --threads 16 --changes --targets scaffold_1:1-1000000
 ```
 Note here that we are only correcting for small errors (SNPs and Indels) with `--fix bases` option. Pilon can fill gaps, and correct larger errors by local reassembly. However, CCS data assembly is very high quality to begin with, so we don't need to correct for such errors. Also, we are running it here only for a small portion of the genome with `--targets` option in the interest of time.
 

@@ -33,12 +33,10 @@ bwa index assembly/chr20.p_ctg.fasta
 
 ## Scaffolding assembly with Omni-C data
 
-We will use SALSA2 to scaffold this assembly with Omni-C data. We will use the pre-aligned file to work with at this point. This file was generated with the following command
+We will use SALSA2 to scaffold this assembly with Omni-C data. First we need to sort the BAM file by read name and covert it to bed file. Also, we need to create fasta index for the assembly.
 ```
 samtools faidx assembly/chr20.p_ctg.fasta
-bwa index assembly/chr20.p_ctg.fasta
-bwa mem -t 32 -5SP -T0 -R '@RG\tID:sample1\tSM:sample1' assembly/chr20.p_ctg.fasta ~/data/omnic_reads/chr20_R1.fastq.gz  ~/data/omnic_reads/chr20_R2.fastq.gz | samtools view -bS - > alignment.bam
- samtools sort -@40 -n alignment.bam -o alignment.sorted.bam
+samtools sort -@40 -n alignment.bam -o alignment.sorted.bam
 bamToBed -i alignment.sorted.bam > alignment.bed
 ```
 This should take around 10 minutes with 32 cores.

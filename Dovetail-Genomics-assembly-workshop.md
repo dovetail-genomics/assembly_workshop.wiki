@@ -75,21 +75,22 @@ Note here that we are only correcting for small errors (SNPs and Indels) with `-
 ## Calling SNPs with Omni-C data
 Since Omni-C data exhibits similar coverage profile as standard Illumina PE libraries, we could use it for SNP calling. There are numerous tools available for SNP calling with Illumina data. Here, we will use GATK. To run GATK, first you need to create dict file for your reference genome as follows:
 ```
-picard CreateSequenceDictionary  R=assembly/chr20.p_ctg.fasta O=assembly/chr20.p_ctg.dict
+picard CreateSequenceDictionary  R=SALSA_OUT/scaffolds_FINAL.fasta O=assembly/chr20.p_ctg.dict
 ```
 Then run GATK haplotypecaller as follows:
 ```
 mkdir -p snps
-./gatk-4.1.5.0/gatk HaplotypeCaller -R assembly/chr20.p_ctg.fasta  -I alignment.sorted.bam -O snps/raw.g.vcf.gz  -ERC GVCF  --native-pair-hmm-threads 1 --max-alternate-alleles 3  -contamination 0  -L   utg000001l:1-350000
+~/software/gatk-4.1.5.0/gatk HaplotypeCaller -R SALSA_OUT/scaffolds_FINAL.fasta  -I ~/data/bams/alignment_scaffolds.bam -O snps/raw.g.vcf.gz  -ERC GVCF  --native-pair-hmm-threads 1 --max-alternate-alleles 3  -contamination 0  -L   scaffold_1:1-350000
 ```
 
 Run Freebayes in parallel as follows
 ```
-freebayes-parallel <(fasta_generate_regions.py assembly/chr20.p_ctg.fasta.fai 100000) 40 -f assembly/chr20.p_ctg.fasta alignment.bam  > snps/freebayes_variants.vcf
+samtools faidx SALSA_OUT/scaffolds_FINAL.fasta
+freebayes-parallel <(fasta_generate_regions.py SALSA_OUT/scaffolds_FINAL.fasta.fai 100000) 40 -f assembly/chr20.p_ctg.fasta ~/data/bams/alignment_scaffolds.bam  > snps/freebayes_variants.vcf
 ```
 This should take around 15 minutes with 40 cores. If you want to run on a specific region, the command would be
 ```
-freebayes -f assembly/chr20.p_ctg.fasta -r utg000001l:1-350000 alignment.bam  > snps/small.vcf
+freebayes -f SALSA_OUT/scaffolds_FINAL.fasta -r scaffold_1:1-350000 alignment_scaffolds.bam  > snps/small.vcf
 ```
 
 If you have a set of regions defined as confident regions, you can use `SelectVariants` utility from `gatk` to extract variants just in that region. 

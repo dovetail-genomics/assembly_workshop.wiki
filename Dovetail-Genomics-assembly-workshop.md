@@ -47,7 +47,6 @@ conda activate salsa2
 ```
 Now we have everything to run SALSA2. 
 ```
-cd ..
 python ~/software/SALSA/run_pipeline.py -a assembly/chr20.p_ctg.fasta -l assembly/chr20.p_ctg.fasta.fai -b alignment.bed -o SALSA_OUT -m yes -p yes -e DNASE
 ```
 This step should take around 30 minutes. The resulting output will be chromosome 20, with the largest scaffold around 59 Mbp.
@@ -99,4 +98,4 @@ mkdir -p hapcut
 extractHAIRS --bam alignment.bam --VCF snps/freebayes_variants.filtered.vcf --hic 1 --out hapcut/fragments.txt
 HAPCUT2 --fragments hapcut/fragments.txt --VCF snps/freebayes_variants.filtered.vcf --output hapcut/phasing.txt --hic 1
 ```
-This step is time consuming, but it will 
+This step is time consuming, but it will phase all the contigs end-to-end. 

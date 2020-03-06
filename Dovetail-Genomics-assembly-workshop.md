@@ -54,7 +54,7 @@ This step should take around 30 minutes. The resulting output will be chromosome
 We can visualize scaffolds as Hi-C contact map. For that, we need to realign Omni-C reads to the scaffolds. This file is already generated for you and you can use this as follows to generate the contact map:
 
 ```
-~/scripts/contact_map.sh  ~/data/bams/alignment_scaffolds.bam alignment_scaffolds.hic alignment_scaffolds/chr20.p_ctg.fasta   alignment
+~/scripts/contact_map.sh  ~/data/bams/alignment_scaffolds.bam alignment_scaffolds.hic SALSA_OUT/scaffolds_FINAL.fasta    alignment
 ```
 
 ## Polishing assembly with Omni-C data

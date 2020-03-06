@@ -78,9 +78,9 @@ mkdir -p snps
 
 Run Freebayes in parallel as follows
 ```
-freebayes-parallel <(fasta_generate_regions.py assembly/chr20.p_ctg.fasta.fai 100000) 36 -f assembly/chr20.p_ctg.fasta alignment.bam  > snps/freebayes_variants.vcf
+freebayes-parallel <(fasta_generate_regions.py assembly/chr20.p_ctg.fasta.fai 100000) 40 -f assembly/chr20.p_ctg.fasta alignment.bam  > snps/freebayes_variants.vcf
 ```
-This should take around 16 minutes with 36 cores. If you want to run on a specific region, the command would be
+This should take around 15 minutes with 40 cores. If you want to run on a specific region, the command would be
 ```
 freebayes -f assembly/chr20.p_ctg.fasta -r utg000001l:1-350000 alignment.bam  > snps/small.vcf
 ```

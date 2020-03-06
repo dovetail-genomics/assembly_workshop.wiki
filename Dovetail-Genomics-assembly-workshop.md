@@ -30,6 +30,7 @@ bwa index assembly/chr20.p_ctg.fasta
 ~/scripts/omni-c_qc.bash assembly/chr20.p_ctg.fasta ~/data/omnic_reads/chr20_R1.fastq.gz ~/data/omnic_reads/chr20_R2.fastq.gz alignment.bam alignment
 ~/scripts/contact_map.sh  alignment.bam alignment.hic assembly/chr20.p_ctg.fasta   alignment
 ```
+In the alignment pipeline, we use `-5SP -T0` parameters for `bwa mem`. `-5` parameter marks the first coordinate at 5 prime end as primary alignment, `-S` skips rescuing mates that not mapped in insert size limit, and `-P` skips read pairing. We also use `samblaster` to mark PCR dups in the resulting alignments. 
 
 ## Scaffolding assembly with Omni-C data
 

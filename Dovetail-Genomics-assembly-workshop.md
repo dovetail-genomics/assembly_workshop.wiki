@@ -14,12 +14,6 @@ In this workshop, the goal is to see how to use Omni-C data in different applica
 
 All the data has been prepared for you and the links to download that will be available for you as we move forward !
 
-## Setting up the environment
-
-```
-bash ~/scripts/contact_map.sh  alignment.bam alignment.hic assembly/chr20.p_ctg.fasta   alignment
-```
-You will store all your analysis in `analysis` directory. 
 
 ## Assembly with PacBio CCS data
 For the assembly, we will use hifiasm from Heng Li's group. There're numerous other options.
@@ -29,6 +23,13 @@ hifiasm -t 32 -r 2 -a 2 -o assembly/chr20 ~/data/ccs_reads/chr20_ccs.fastq.gz
 awk '/^S/{print ">"$2"\n"$3}' assembly/chr20.p_ctg.gfa | fold > assembly/chr20.p_ctg.fasta
 ```
 This should take around 7 minutes with 32 cores. The file we will use for further analysis is `assembly/chr20.p_ctg.fasta`.
+
+## Aligning Omni-C data and making contact map
+```
+bwa index assembly/chr20.p_ctg.fasta
+~/scripts/omni-c_qc.bash assembly/chr20.p_ctg.fasta ~/data/omnic_reads/chr20_R1.fastq.gz ~/data/omnic_reads/chr20_R2.fastq.gz alignment.bam alignment
+~/scripts/contact_map.sh  alignment.bam alignment.hic assembly/chr20.p_ctg.fasta   alignment
+```
 
 ## Scaffolding assembly with Omni-C data
 

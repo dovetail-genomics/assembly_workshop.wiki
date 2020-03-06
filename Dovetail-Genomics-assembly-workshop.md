@@ -52,6 +52,7 @@ python ~/software/SALSA/run_pipeline.py -a assembly/chr20.p_ctg.fasta -l assembl
 This step should take around 30 minutes. The resulting output will be chromosome 20, with the largest scaffold around 59 Mbp.
 
 ## Polishing assembly with Omni-C data
+This point on, we will need to use bam file for reads aligned to the SALSA2 scaffolds. This file is already generated and kept in a folder `~/data/bams/aligned_scaffolds.bam`. It is generated in a similar way as described above.
 
 Polishing involves correcting small errors in the assembly using the pileup of reads. We will use Pilon software to polish this assembly with Omni-C data. But before using Pilon, we need to make sure a couple of things. First, the bam file should be sorted by coordinates and second, we should unset properly paired flags for the BAM file. The `reset_flags.py` script should do that for us. 
 ```

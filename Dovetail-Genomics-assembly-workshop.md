@@ -7,7 +7,7 @@ In this workshop, the goal is to see how to use Omni-C data in different applica
 * Aligning Omni-C data 
 * Scaffolding assembly with Omni-C data
 * Polishing assembly with Omni-C data
-* Calling SNPs with Omni-C data
+* Calling SNPs/Indels with Omni-C data
 * Phase SNPs with Omni-C data
 * Haplotype assembly with Omni-C data
 
@@ -74,7 +74,7 @@ java -jar -Xmx50G ~/software/pilon-1.23.jar --genome SALSA_OUT/scaffolds_FINAL.f
 ```
 Note here that we are only correcting for small errors (SNPs and Indels) with `--fix bases` option. Pilon can fill gaps, and correct larger errors by local reassembly. However, CCS data assembly is very high quality to begin with, so we don't need to correct for such errors. Also, we are running it here only for a small portion of the genome with `--targets` option in the interest of time.
 
-## Calling SNPs with Omni-C data
+## Calling SNPs/Indels with Omni-C data
 Since Omni-C data exhibits similar coverage profile as standard Illumina PE libraries, we could use it for SNP calling. There are numerous tools available for SNP calling with Illumina data. Here, we will use [GATK](https://gatk.broadinstitute.org/hc/en-us). To run GATK, first you need to create dict file for your reference genome as follows:
 ```
 picard CreateSequenceDictionary  R=SALSA_OUT/scaffolds_FINAL.fasta O=assembly/chr20.p_ctg.dict

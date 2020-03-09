@@ -33,7 +33,7 @@ In the alignment pipeline, we use `-5SP -T0` parameters for `bwa mem`. `-5` para
 
 ## Scaffolding assembly with Omni-C data
 
-We will use SALSA2 to scaffold this assembly with Omni-C data. First we need to sort the BAM file by read name and covert it to bed file. Also, we need to create fasta index for the assembly.
+We will use [SALSA2](https://github.com/marbl/SALSA) to scaffold this assembly with Omni-C data. First, we need to sort the BAM file by read name and covert it to bed file. Also, we need to create fasta index for the assembly.
 ```
 samtools faidx assembly/chr20.p_ctg.fasta
 samtools sort -@40 -n alignment.bam -o alignment.sorted.bam
@@ -41,7 +41,7 @@ bamToBed -i alignment.sorted.bam > alignment.bed
 ```
 This should take around 10 minutes with 32 cores.
 
-Now to run SALSA2, we would need python2.7. Let's use the conda environment made for SALSA2.  
+To run SALSA2, we would need python2.7. Let's use the conda environment made for SALSA2.  
 ```
 conda activate salsa2
 ```
@@ -57,7 +57,7 @@ We can visualize scaffolds as Hi-C contact map. For that, we need to realign Omn
 ~/scripts/contact_map.sh  ~/data/bams/alignment_scaffolds.bam alignment_scaffolds.hic SALSA_OUT/scaffolds_FINAL.fasta    alignment
 ```
 
-The resulting contact map in `.hic` format can be loaded into JuiceBox program for visualization and manual correction.
+The resulting contact map in `.hic` format can be loaded into [JuiceBox](https://www.aidenlab.org/juicebox/) program for visualization and manual correction.
 
 ## Polishing assembly with Omni-C data
 This point on, we will need to use bam file for reads aligned to the SALSA2 scaffolds. This file is already generated and kept in a folder `~/data/bams/aligned_scaffolds.bam`. It is generated in a similar way as described above.

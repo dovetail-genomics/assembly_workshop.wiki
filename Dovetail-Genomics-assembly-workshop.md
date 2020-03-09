@@ -82,6 +82,7 @@ Then run GATK haplotypecaller as follows:
 mkdir -p snps
 ~/software/gatk-4.1.5.0/gatk HaplotypeCaller -R SALSA_OUT/scaffolds_FINAL.fasta  -I ~/data/bams/alignment_scaffolds.bam -O snps/raw.g.vcf.gz  -ERC GVCF  --native-pair-hmm-threads 1 --max-alternate-alleles 3  -contamination 0  -L   scaffold_1:1-350000
 ```
+HaplotypeCaller works well for Human Genome, but if you are working with non-human samples, then FreeBayes is a good alternative. It's much faster than HaplotypeCaller and can further be parallelized. 
 
 Run Freebayes in parallel as follows
 ```

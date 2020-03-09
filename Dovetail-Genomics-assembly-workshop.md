@@ -75,16 +75,16 @@ java -jar -Xmx50G ~/software/pilon-1.23.jar --genome SALSA_OUT/scaffolds_FINAL.f
 Note here that we are only correcting for small errors (SNPs and Indels) with `--fix bases` option. Pilon can fill gaps, and correct larger errors by local reassembly. However, CCS data assembly is very high quality to begin with, so we don't need to correct for such errors. Also, we are running it here only for a small portion of the genome with `--targets` option in the interest of time.
 
 ## Calling SNPs with Omni-C data
-Since Omni-C data exhibits similar coverage profile as standard Illumina PE libraries, we could use it for SNP calling. There are numerous tools available for SNP calling with Illumina data. Here, we will use GATK. To run GATK, first you need to create dict file for your reference genome as follows:
+Since Omni-C data exhibits similar coverage profile as standard Illumina PE libraries, we could use it for SNP calling. There are numerous tools available for SNP calling with Illumina data. Here, we will use [GATK](https://gatk.broadinstitute.org/hc/en-us). To run GATK, first you need to create dict file for your reference genome as follows:
 ```
 picard CreateSequenceDictionary  R=SALSA_OUT/scaffolds_FINAL.fasta O=assembly/chr20.p_ctg.dict
 ```
-Then run GATK haplotypecaller as follows:
+Then run GATK [HaplotypeCaller](https://gatk.broadinstitute.org/hc/en-us/articles/360037225632-HaplotypeCaller) as follows:
 ```
 mkdir -p snps
 ~/software/gatk-4.1.5.0/gatk HaplotypeCaller -R SALSA_OUT/scaffolds_FINAL.fasta  -I ~/data/bams/alignment_scaffolds.bam -O snps/raw.g.vcf.gz  -ERC GVCF  --native-pair-hmm-threads 1 --max-alternate-alleles 3  -contamination 0  -L   scaffold_1:1-350000
 ```
-HaplotypeCaller works well for Human Genome, but if you are working with non-human samples, then FreeBayes is a good alternative. It's much faster than HaplotypeCaller and can further be parallelized. 
+HaplotypeCaller works well for Human Genome, but if you are working with non-human samples, then [FreeBayes](https://github.com/ekg/freebayes) is a good alternative. It's much faster than HaplotypeCaller and can further be parallelized. 
 
 Run Freebayes in parallel as follows
 ```
@@ -96,12 +96,12 @@ This should take around 15 minutes with 40 cores. If you want to run on a specif
 freebayes -f SALSA_OUT/scaffolds_FINAL.fasta -r scaffold_1:1-350000 alignment_scaffolds.bam  > snps/small.vcf
 ```
 
-If you have a set of regions defined as confident regions, you can use `SelectVariants` utility from `gatk` to extract variants just in that region. 
+If you have a set of regions defined as confident regions, you can use [SelectVariants](https://gatk.broadinstitute.org/hc/en-us/articles/360037055952-SelectVariants) utility from `gatk` to extract variants just in that region. 
 
 ## Phase SNPs with Omni-C data
 Since Omni-C data has long-range links similar to Hi-C data, we can use that for chromosome-scale SNP phasing. The program we will use here is HapCUT2. 
 
-We will use HapCUT2 for haplotype phasing. This works only on SNPs/short indels, so we will filter Freebayes variants. 
+We will use [HapCUT2](https://github.com/vibansal/HapCUT2) for haplotype phasing. This works only on SNPs/short indels, so we will filter Freebayes variants. 
 ```
 grep -E '^#|0/0|CHROM|1/1|0/1|1/0|0/2|2/0' snps/freebayes_variants.vcf > snps/freebayes_variants.filtered.vcf
 ```

@@ -57,6 +57,8 @@ We can visualize scaffolds as Hi-C contact map. For that, we need to realign Omn
 ~/scripts/contact_map.sh  ~/data/bams/alignment_scaffolds.bam alignment_scaffolds.hic SALSA_OUT/scaffolds_FINAL.fasta    alignment
 ```
 
+The resulting contact map in `.hic` format can be loaded into JuiceBox program for visualization and manual correction.
+
 ## Polishing assembly with Omni-C data
 This point on, we will need to use bam file for reads aligned to the SALSA2 scaffolds. This file is already generated and kept in a folder `~/data/bams/aligned_scaffolds.bam`. It is generated in a similar way as described above.
 

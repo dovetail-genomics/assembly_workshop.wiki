@@ -24,7 +24,7 @@ awk '/^S/{print ">"$2"\n"$3}' assembly/chr20.p_ctg.gfa | fold > assembly/chr20.p
 ```
 This should take around 7 minutes with 32 cores. The file we will use for further analysis is `assembly/chr20.p_ctg.fasta`.
 
-## Aligning Omni-C data and making contact map
+## Aligning Omni-C data 
 ```
 bwa index assembly/chr20.p_ctg.fasta
 ~/scripts/omni-c_qc.bash assembly/chr20.p_ctg.fasta ~/data/omnic_reads/chr20_R1.fastq.gz ~/data/omnic_reads/chr20_R2.fastq.gz alignment.bam alignment

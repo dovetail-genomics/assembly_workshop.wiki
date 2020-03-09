@@ -4,7 +4,7 @@ In this workshop, the goal is to see how to use Omni-C data in different applica
 
 
 * Genome assembly with PacBio CCS (HiFi) data
-* Aligning Omni-C data and making contact map
+* Aligning Omni-C data 
 * Scaffolding assembly with Omni-C data
 * Polishing assembly with Omni-C data
 * Calling SNPs with Omni-C data
@@ -16,7 +16,7 @@ All the data has been prepared for you and the links to download that will be av
 
 
 ## Assembly with PacBio CCS data
-For the assembly, we will use hifiasm from Heng Li's group. There're numerous other options.
+For the assembly, we will use [hifiasm](https://github.com/chhylp123/hifiasm) from Heng Li's group. There're numerous other options.
 ```
 mkdir -p assembly
 hifiasm -t 32 -r 2 -a 2 -o assembly/chr20 ~/data/ccs_reads/chr20_ccs.fastq.gz
